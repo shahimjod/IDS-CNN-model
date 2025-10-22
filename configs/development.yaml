@@ -1,0 +1,25 @@
+# Development Environment Configuration
+# Optimized for development and debugging
+
+system:
+  log_level: "DEBUG"
+  
+cnn:
+  # Smaller batch size for faster iteration during development
+  batch_size: 64
+  # Fewer epochs for quicker testing
+  epochs: 20
+  # More frequent learning rate reduction for experimentation
+  reduce_lr_patience: 2
+
+data:
+  # Smaller feature set for faster development
+  feature_selection_k: 25
+
+dashboard:
+  # Shorter cache for development (30 minutes)
+  cache_ttl: 1800
+
+evaluation:
+  # Fewer CV folds for faster evaluation during development
+  cv_folds: 3

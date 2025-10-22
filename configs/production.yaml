@@ -1,0 +1,29 @@
+# Production Environment Configuration
+# Optimized for performance and stability
+
+system:
+  log_level: "WARNING"
+  n_jobs: -1  # Use all available cores
+
+cnn:
+  # Larger batch size for better GPU utilization
+  batch_size: 256
+  # More epochs for better convergence
+  epochs: 100
+  # Higher patience for production stability
+  early_stopping_patience: 10
+  reduce_lr_patience: 5
+
+data:
+  # Full feature set for production
+  feature_selection_k: 35
+
+dashboard:
+  # Longer cache for production (2 hours)
+  cache_ttl: 7200
+  # Larger upload limit for production
+  max_upload_size: 500
+
+evaluation:
+  # Full cross-validation for production
+  cv_folds: 5

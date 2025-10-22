@@ -1,0 +1,140 @@
+# CNN-based Network Intrusion Detection System - Default Configuration
+# This file contains the default configuration values for all environments
+# Override specific values in environment-specific files (development.yaml, production.yaml, etc.)
+
+# Data preprocessing and loading configuration
+data:
+  # File paths
+  train_file: "data/KDDTrain+.txt"
+  test_file: "data/KDDTest+.txt"
+  
+  # Preprocessing parameters
+  categorical_features:
+    - "protocol_type"
+    - "service" 
+    - "flag"
+  target_column: "attack_type"
+  
+  # Data splitting ratios
+  test_size: 0.15
+  validation_size: 0.15
+  random_state: 42
+  
+  # Feature engineering
+  normalization_method: "minmax"  # Options: minmax, standard, robust
+  feature_selection_k: 35  # Top k features to select
+  
+  # Class balancing
+  balance_method: "smote"  # Options: smote, class_weights, none
+  remove_duplicates: true
+
+# CNN model architecture and training configuration
+cnn:
+  # Architecture parameters
+  conv1_filters: 32
+  conv2_filters: 64
+  kernel_size: 3
+  pool_size: 2
+  
+  # Regularization
+  l2_reg: 0.001
+  dropout_rates:
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.3
+  
+  # Dense layers
+  dense1_units: 128
+  dense2_units: 64
+  
+  # Training parameters
+  learning_rate: 0.0001
+  batch_size: 128
+  epochs: 50
+  
+  # Callbacks
+  early_stopping_patience: 7
+  reduce_lr_patience: 3
+  reduce_lr_factor: 0.5
+
+# Baseline models configuration
+baseline:
+  # Traditional ML models
+  random_forest_n_estimators: 100
+  svm_kernel: "linear"
+  knn_n_neighbors: 5
+  
+  # Deep learning models
+  dnn_layers:
+    - 128
+    - 64
+    - 32
+  rnn_units: 64
+  
+  # Training parameters
+  max_iter: 1000
+  random_state: 42
+
+# Model evaluation configuration
+evaluation:
+  # Metrics to calculate
+  metrics:
+    - "accuracy"
+    - "precision_macro"
+    - "precision_weighted"
+    - "recall_macro"
+    - "recall_weighted"
+    - "f1_macro"
+    - "f1_weighted"
+    - "roc_auc"
+  
+  # Cross-validation
+  cv_folds: 5
+  
+  # Statistical tests
+  significance_level: 0.05
+
+# Streamlit dashboard configuration
+dashboard:
+  # App settings
+  page_title: "CNN Intrusion Detection System"
+  page_icon: "🛡️"
+  layout: "wide"
+  
+  # Visualization settings
+  color_palette:
+    - "#1f77b4"
+    - "#ff7f0e"
+    - "#2ca02c"
+    - "#d62728"
+    - "#9467bd"
+    - "#8c564b"
+    - "#e377c2"
+    - "#7f7f7f"
+    - "#bcbd22"
+    - "#17becf"
+  figure_size: [12, 8]
+  
+  # Performance settings
+  cache_ttl: 3600  # 1 hour in seconds
+  max_upload_size: 200  # MB
+
+# System-wide configuration
+system:
+  # Paths
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  reports_dir: "reports"
+  
+  # Logging
+  log_level: "INFO"
+  log_format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"
+  
+  # Performance
+  n_jobs: -1  # Use all available cores
+  memory_limit: "8GB"
+  
+  # Random seed for reproducibility
+  random_seed: 42

@@ -1,0 +1,23 @@
+# Example Custom Configuration
+# This file demonstrates how to create custom configuration overrides
+
+# Override CNN settings for experimentation
+cnn:
+  batch_size: 32          # Smaller batch for memory-constrained environments
+  learning_rate: 0.0005   # Higher learning rate for faster convergence
+  epochs: 30              # Custom epoch count
+
+# Override data settings
+data:
+  feature_selection_k: 20  # Use fewer features for faster processing
+  balance_method: "class_weights"  # Use class weights instead of SMOTE
+
+# Override system settings
+system:
+  log_level: "DEBUG"      # More verbose logging
+  n_jobs: 4               # Limit parallel jobs
+
+# Override dashboard settings
+dashboard:
+  cache_ttl: 1800         # 30 minutes cache
+  max_upload_size: 100    # Smaller upload limit

@@ -1,0 +1,104 @@
+# Real-time Network Monitoring Configuration
+
+# Network Interface Settings
+network:
+  interface: null  # null for auto-detection, or specify interface name (e.g., "eth0", "wlan0")
+  packet_buffer_size: 10000
+  flow_timeout: 120  # seconds
+  capture_filter: ""  # BPF filter (empty = capture all)
+
+# Detection Settings
+detection:
+  confidence_threshold: 0.7
+  enable_rule_based_fallback: true
+  update_interval: 2  # seconds
+  batch_size: 100
+
+# Alert Configuration
+alerts:
+  enabled: true
+  rate_limit_window: 300  # seconds (5 minutes)
+  max_alerts_per_window: 10
+  severity_thresholds:
+    critical: 0.95
+    high: 0.8
+    medium: 0.6
+    low: 0.4
+
+# Notification Settings
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    from_email: "security@yourcompany.com"
+    to_email: "admin@yourcompany.com"
+    
+  slack:
+    enabled: false
+    webhook_url: "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+    
+  webhook:
+    enabled: false
+    url: "https://your-webhook-endpoint.com/alerts"
+    timeout: 10
+
+# Response Actions
+response:
+  auto_block:
+    enabled: false
+    block_duration: 3600  # seconds (1 hour)
+    severity_threshold: "HIGH"  # Minimum severity to trigger auto-block
+    
+  logging:
+    enabled: true
+    log_file: "logs/network_monitoring.log"
+    log_level: "INFO"
+    max_file_size: 10485760  # 10MB
+    backup_count: 5
+
+# Database Settings
+database:
+  enabled: true
+  type: "sqlite"
+  path: "data/alerts.db"
+  retention_days: 30
+
+# Performance Settings
+performance:
+  max_flows: 100000
+  cleanup_interval: 60  # seconds
+  stats_update_interval: 5  # seconds
+  
+# Dashboard Settings
+dashboard:
+  auto_refresh: true
+  refresh_interval: 2  # seconds
+  max_alerts_display: 100
+  chart_history_hours: 24
+
+# Feature Extraction Settings
+features:
+  # Time windows for traffic analysis
+  connection_window: 2  # seconds
+  host_window: 100  # number of connections
+  
+  # Feature calculation settings
+  calculate_content_features: false  # Requires deep packet inspection
+  calculate_host_features: true
+  calculate_traffic_features: true
+
+# Security Settings
+security:
+  encrypt_logs: false
+  hash_ip_addresses: false  # For privacy compliance
+  anonymize_data: false
+
+# Development/Debug Settings
+debug:
+  enabled: false
+  packet_dump: false
+  feature_dump: false
+  verbose_logging: false

@@ -1,0 +1,37 @@
+# Testing Environment Configuration
+# Optimized for automated testing and CI/CD
+
+system:
+  log_level: "ERROR"  # Minimal logging for tests
+  random_seed: 123    # Different seed for testing
+
+cnn:
+  # Small batch size for quick tests
+  batch_size: 32
+  # Very few epochs for fast testing
+  epochs: 5
+  # Quick convergence settings
+  early_stopping_patience: 2
+  reduce_lr_patience: 1
+
+data:
+  # Minimal feature set for testing
+  feature_selection_k: 10
+  # Smaller splits for faster testing
+  test_size: 0.2
+  validation_size: 0.2
+
+baseline:
+  # Reduced complexity for testing
+  random_forest_n_estimators: 10
+  max_iter: 100
+
+evaluation:
+  # Minimal CV for testing
+  cv_folds: 2
+
+dashboard:
+  # No caching for testing
+  cache_ttl: 0
+  # Small upload limit for testing
+  max_upload_size: 10
